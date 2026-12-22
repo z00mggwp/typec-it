@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Put a USB-C port on it</title>
+    <meta name="description" content="Which parts does your device need to run from USB-C? Parts list, wiring and the mistakes that kill things. Free, no account." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="lang"><button id="en" type="button">English</button><button id="tr" type="button">Türkçe</button></div>
+      <h1 data-t="title"></h1>
+      <p data-t="lead"></p>
+    </header>
+    <main>
+      <form id="form">
+        <fieldset class="kinds">
+          <legend data-t="what"></legend>
+          <label><input type="radio" name="kind" value="adapter" /><span id="kind-adapter"></span></label>
+          <label><input type="radio" name="kind" value="aa" /><span id="kind-aa"></span></label>
+          <label><input type="radio" name="kind" value="liion" /><span id="kind-liion"></span></label>
+          <label><input type="radio" name="kind" value="mains" /><span id="kind-mains"></span></label>
+        </fieldset>
+        <div data-kind="adapter">
+          <p class="hint" data-t="label"></p>
+          <div class="fields">
+            <label><span data-t="volts"></span><input name="volts" inputmode="decimal" autocomplete="off" /></label>
+            <label><span data-t="amps"></span><input name="amps" inputmode="decimal" autocomplete="off" /></label>
+            <label><span data-t="current"></span><select name="output"><option value="dc">DC ⎓</option><option value="ac">AC ~</option></select></label>
+            <label class="plug"><span data-t="polarity"></span><select name="polarity" id="polarity"><option value="positive"></option><option value="negative"></option><option value="unknown"></option></select></label>
+          </div>
+          <p class="hint" data-t="milliamps"></p>
+        </div>
+        <div data-kind="aa" hidden>
+          <div class="fields">
+            <label><span data-t="count"></span><input name="count" type="number" min="1" max="8" /></label>
+            <label class="wide"><span data-t="ampsGuess"></span><input name="cellAmps" inputmode="decimal" autocomplete="off" /></label>
+          </div>
+        </div>
+        <div data-kind="liion" hidden>
+          <div class="fields">
+            <label><span data-t="capacity"></span><input name="capacity" inputmode="numeric" autocomplete="off" /></label>
+            <label class="wide"><span data-t="series"></span><select name="series"><option value="1" data-t="series1"></option><option value="2" data-t="series2"></option></select></label>
+          </div>
+          <label class="check"><input type="checkbox" name="jack" /><span data-t="jack"></span></label>
+        </div>
+      </form>
+      <section id="out" aria-live="polite"></section>
+      <p><button id="share" type="button" data-t="share"></button></p>
+    </main>
+    <footer><span data-t="footer"></span> <a href="https://github.com/z00mggwp/typec-it" data-t="source"></a></footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
