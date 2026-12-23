@@ -1,3 +1,5 @@
+> **Note:** This project is no longer actively developed. The code and releases stay available.
+
 # typec-it
 
 **[Open it](https://z00mggwp.github.io/typec-it/)** · [Türkçe](https://z00mggwp.github.io/typec-it/#lang=tr)
